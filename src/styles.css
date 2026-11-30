@@ -22,8 +22,11 @@
 
   /* Semantic / repeated raw values pulled into tokens */
   --white: #ffffff;
-  --radius-sm: 8px;
-  --radius-md: 10px;
+  --radius: 3px;
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --button-min-height: 34px;
+  --button-padding: 4px 12px;
   --radius-pill: 999px;
   --container: min(1220px, calc(100% - 32px));
   --transition-ui:
@@ -254,8 +257,13 @@ a:focus-visible {
 .icon-button,
 .language-button,
 .primary-button,
-.secondary-button {
-  min-height: 42px;
+.secondary-button,
+.stepper-button {
+  min-height: var(--button-min-height);
+  min-width: var(--button-min-height);
+  padding: var(--button-padding);
+  max-width: 100%;
+  white-space: normal;
   border-radius: var(--radius-sm);
   transition: 160ms ease;
 }
@@ -274,7 +282,6 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 0 14px;
   background: #eef4f2;
   color: #24413e;
   font-weight: 700;
@@ -324,8 +331,6 @@ a:focus-visible {
 .language-button {
   display: inline-grid;
   place-items: center;
-  min-width: 42px;
-  padding: 0 10px;
   background: #f1f0ec;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -352,7 +357,7 @@ a:focus-visible {
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 42px;
+  padding: 4px;
   background: #f1f0ec;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -383,8 +388,6 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 16px;
-  white-space: nowrap;
   font-weight: 800;
 }
 
@@ -519,7 +522,6 @@ a:focus-visible {
   justify-content: flex-start;
   gap: 10px;
   width: 100%;
-  padding: 0 12px;
   background: #f5f4ef;
   color: var(--ink);
   text-align: left;
@@ -901,7 +903,6 @@ a:focus-visible {
   display: grid;
   gap: 4px;
   justify-items: start;
-  padding: 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--white);
@@ -1382,7 +1383,6 @@ a:focus-visible {
 
   .tab-button {
     flex: 0 0 auto;
-    white-space: nowrap;
   }
 
   .actions {
@@ -1409,6 +1409,10 @@ a:focus-visible {
   .heading-actions {
     justify-content: flex-start;
   }
+}
+
+@media (pointer: coarse) {
+  :root { --button-min-height: 44px; }
 }
 
 /* =============================================================================
@@ -1503,16 +1507,15 @@ a:focus-visible {
   .secondary-button {
     white-space: normal;
     text-align: center;
-    min-height: 46px;
-    padding: 10px 14px;
+    min-height: var(--button-min-height);
+    padding: var(--button-padding);
   }
 
   .mode-button,
   .tab-button {
     white-space: normal;
-    min-height: 46px;
-    padding-top: 8px;
-    padding-bottom: 8px;
+    min-height: var(--button-min-height);
+    padding: var(--button-padding);
   }
 
   .status {
