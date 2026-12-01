@@ -7,6 +7,8 @@ test("legacy theme migrates, while later shared choices control the palette", as
   await page.evaluate(() => localStorage.setItem("situationmap-theme", "dark"));
   await page.reload();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(24, 32, 44)");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(226, 229, 234)");
+  await expect(page.locator(".hero p")).toHaveCSS("color", "rgb(182, 190, 204)");
   await expect(page.locator(".panel").first()).toHaveCSS("background-color", "rgb(36, 47, 64)");
   expect(await page.evaluate(() => localStorage.getItem("analiza-tools-theme"))).toBe("dark");
   const toggle = page.getByRole("button", { name: "Włącz jasny motyw", exact: true });

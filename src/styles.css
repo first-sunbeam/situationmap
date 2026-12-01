@@ -54,8 +54,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --ink: #ffffff;
-  --muted: #c9cad9;
+  --ink: #e2e5ea;
+  --muted: #b6becc;
   --line: #7a90b4;
   --paper: #18202c;
   --surface: #242f40;
