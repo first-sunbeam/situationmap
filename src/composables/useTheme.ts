@@ -1,44 +1,55 @@
-import { computed, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 
-const THEME_STORAGE_KEY = "situationmap-theme";
-type Theme = "light" | "dark";
+const THEME_STORAGE_KEY = "analiza-tools-theme";
+type ThemePreference = "system" | "light" | "dark";
 
-function isTheme(value: string | null): value is Theme {
-  return value === "light" || value === "dark";
-}
-
-function getInitialTheme(): Theme {
-  try {
-    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    if (isTheme(savedTheme)) return savedTheme;
-  } catch {
-    // Ignore storage errors, e.g. private mode restrictions.
-  }
-
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function isPreference(value: string | null): value is ThemePreference {
+  return value === "system" || value === "light" || value === "dark";
 }
 
 export function useTheme() {
-  const theme = ref<Theme>(getInitialTheme());
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const systemDark = ref(media.matches);
+  const preference = ref<ThemePreference>("system");
+  try {
+    const shared = localStorage.getItem(THEME_STORAGE_KEY);
+    if (isPreference(shared)) preference.value = shared;
+    else {
+      const legacy = localStorage.getItem("situationmap-theme");
+      if (isPreference(legacy)) {
+        preference.value = legacy;
+        localStorage.setItem(THEME_STORAGE_KEY, legacy);
+      }
+    }
+  } catch {
+    // Theme switching remains usable without local storage.
+  }
+  const theme = computed(() => preference.value === "system"
+    ? (systemDark.value ? "dark" : "light") : preference.value);
   const isDarkTheme = computed(() => theme.value === "dark");
-
   watch(theme, (value) => {
     document.documentElement.dataset.theme = value;
-
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, value);
-    } catch {
-      // Ignore storage errors, e.g. private mode restrictions.
-    }
   }, { immediate: true });
 
   function toggleTheme() {
-    theme.value = isDarkTheme.value ? "light" : "dark";
+    preference.value = isDarkTheme.value ? "light" : "dark";
+    try { localStorage.setItem(THEME_STORAGE_KEY, preference.value); } catch {
+      // Keep the manual choice in memory when it cannot be saved.
+    }
   }
-
-  return {
-    theme,
-    isDarkTheme,
-    toggleTheme
+  const onSystemChange = (event: MediaQueryListEvent) => { systemDark.value = event.matches; };
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === THEME_STORAGE_KEY || event.key === null) {
+      preference.value = isPreference(event.newValue) ? event.newValue : "system";
+    }
   };
+  onMounted(() => {
+    media.addEventListener("change", onSystemChange);
+    window.addEventListener("storage", onStorage);
+  });
+  onUnmounted(() => {
+    media.removeEventListener("change", onSystemChange);
+    window.removeEventListener("storage", onStorage);
+  });
+  return { theme, isDarkTheme, toggleTheme };
 }

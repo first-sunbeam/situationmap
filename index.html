@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#173b37" />
+    <meta name="theme-color" content="#e5e5e5" />
+    <script>
+      (() => {
+        let preference = 'system';
+        try {
+          const shared = localStorage.getItem('analiza-tools-theme');
+          const saved = ['system', 'light', 'dark'].includes(shared)
+            ? shared : localStorage.getItem('situationmap-theme');
+          if (['system', 'light', 'dark'].includes(saved)) preference = saved;
+        } catch { /* Use the system theme if storage is unavailable. */ }
+        document.documentElement.dataset.theme = preference === 'system'
+          ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : preference;
+      })();
+    </script>
     <meta name="description" content="SituationMap – incident report and environment map / karta zdarzenia i mapa środowiska." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="SituationMap" />
