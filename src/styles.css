@@ -13,13 +13,14 @@
   --surface: #ffffff;
   --panel: var(--surface);
   --control-border: #596579;
-  --teal: #466568;
-  --teal-dark: #344d50;
-  --accent-soft: #e1ece9;
+  --teal: #173b37;
+  --teal-dark: #256e68;
+  --accent-detail: #2f8a83;
+  --accent-soft: #e7f2ef;
   --on-accent: #ffffff;
   --coral: #bc5f52;
-  --gold: #b5862d;
-  --focus: #344d50;
+  --gold: #f2c14e;
+  --focus: #173b37;
   --border: var(--line);
   --link: var(--teal-dark);
   --link-hover: var(--teal);
@@ -60,15 +61,15 @@
   --paper: #18202c;
   --surface: #242f40;
   --control-border: #9d96b8;
-  --teal: #b7cecb;
-  --teal-dark: #a2bfbb;
-  --accent-soft: #303d48;
+  --teal: #91c9c2;
+  --teal-dark: #70b5ad;
+  --accent-detail: #65b9b0;
+  --accent-soft: #283e43;
   --on-accent: #242f40;
   --coral: #f08b7e;
-  --gold: #e2b861;
   --focus: #afd2e9;
   --link: #afd2e9;
-  --link-hover: #b7cecb;
+  --link-hover: #91c9c2;
 }
 
 /* =============================================================================
@@ -512,7 +513,7 @@ button:focus-visible {
 .mode-button.active {
   background: var(--teal);
   color: var(--on-accent);
-  border-color: var(--teal-dark);
+  border-color: var(--accent-detail);
   outline: var(--outline-teal);
 }
 
@@ -556,7 +557,7 @@ button:focus-visible {
 }
 
 :root[data-theme="dark"] .note {
-  background: rgba(226, 184, 97, 0.08);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
 }
 
 /* =============================================================================
@@ -772,6 +773,10 @@ button:focus-visible {
   margin: 8px 0 0;
   color: var(--muted);
   line-height: 1.5;
+}
+
+.form-heading + .section-hint {
+  margin-top: 16px;
 }
 
 .heading-actions {
@@ -1108,6 +1113,13 @@ button:focus-visible {
 .text-input {
   height: 42px;
   padding: 0 12px;
+}
+
+select.text-input {
+  height: auto;
+  min-height: var(--button-min-height);
+  padding: var(--button-padding);
+  line-height: 1.4;
 }
 
 .text-area {
