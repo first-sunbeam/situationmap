@@ -13,13 +13,13 @@
   --surface: #ffffff;
   --panel: var(--surface);
   --control-border: #596579;
-  --teal: #394032;
-  --teal-dark: #1e2019;
-  --accent-soft: #cfee9e;
+  --teal: #466568;
+  --teal-dark: #344d50;
+  --accent-soft: #e1ece9;
   --on-accent: #ffffff;
   --coral: #bc5f52;
   --gold: #b5862d;
-  --focus: #1e2019;
+  --focus: #344d50;
   --border: var(--line);
   --link: var(--teal-dark);
   --link-hover: var(--teal);
@@ -60,15 +60,15 @@
   --paper: #18202c;
   --surface: #242f40;
   --control-border: #9d96b8;
-  --teal: #cfee9e;
-  --teal-dark: #8dab7f;
-  --accent-soft: #354052;
+  --teal: #b7cecb;
+  --teal-dark: #a2bfbb;
+  --accent-soft: #303d48;
   --on-accent: #242f40;
   --coral: #f08b7e;
   --gold: #e2b861;
   --focus: #afd2e9;
   --link: #afd2e9;
-  --link-hover: #cfee9e;
+  --link-hover: #b7cecb;
 }
 
 /* =============================================================================
@@ -212,6 +212,16 @@ a:focus-visible {
 
 .brand {
   min-width: 220px;
+}
+
+.all-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--button-min-height);
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .brand-title {
@@ -428,7 +438,7 @@ button:focus-visible {
 
 .sidebar {
   position: sticky;
-  top: 88px;
+  top: 144px;
   align-self: start;
 }
 
@@ -575,7 +585,7 @@ button:focus-visible {
 
 .about-nav {
   position: sticky;
-  top: 88px;
+  top: 144px;
   display: grid;
   gap: 6px;
   padding: 14px;

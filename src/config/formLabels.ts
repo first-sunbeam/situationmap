@@ -124,6 +124,7 @@ export const formLabelsByLanguage = {
       recoverySupportsOther: "Jeśli inne, wpisz jakie",
     },
     ui: {
+      allTools: "Wszystkie narzędzia",
       brandSubtitle: "Karta zdarzenia i mapa środowiska",
       environmentNav: "Wybór środowiska",
       enableLightTheme: "Włącz jasny motyw",
@@ -519,6 +520,7 @@ export const formLabelsByLanguage = {
       recoverySupportsOther: "If other, specify",
     },
     ui: {
+      allTools: "All tools",
       brandSubtitle: "Incident report and environment map",
       environmentNav: "Environment selection",
       enableLightTheme: "Enable light theme",

@@ -43,6 +43,9 @@ const printableFormsPdfLink = computed(() =>
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
+          <a class="all-tools" href="https://analiza.tools">
+            <SvgIcon name="arrow-left" /> {{ labels.ui.allTools }}
+          </a>
           <span class="brand-title">SituationMap</span>
           <span class="brand-subtitle">{{ labels.ui.brandSubtitle }}</span>
         </div>
